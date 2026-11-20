@@ -120,14 +120,19 @@
               shebang = "#!/usr/bin/env bash";
               pre = lib.concatStringsSep "\n" config.desktop.autostart.prepareCommands;
               post = lib.concatStringsSep "\n" config.desktop.autostart.commands;
-
+              waitTray = ''
+                for _ in $(seq 100); do
+                  busctl --user status org.kde.StatusNotifierWatcher >/dev/null 2>&1 && break
+                  sleep 0.05
+                done
+              '';
             in
             {
               executable = true;
               text = lib.concatStringsSep "\n" [
                 shebang
                 pre
-                "sleep 1s"
+                waitTray
                 post
               ];
             };

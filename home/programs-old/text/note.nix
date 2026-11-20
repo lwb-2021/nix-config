@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, pkgs, ... }:
 {
   programs.obsidian = {
     enable = true;
@@ -12,5 +12,8 @@
   data.sync.folders = [
     "Documents/Notes"
   ];
-  desktop.autostart.commands = [ "obsidian & " ];
+
+  xdg.autostart.entries = [
+    "${pkgs.obsidian}/share/applications/md.obsidian.Obsidian.desktop"
+  ];
 }
