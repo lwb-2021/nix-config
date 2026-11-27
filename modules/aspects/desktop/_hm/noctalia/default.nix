@@ -1,9 +1,4 @@
-{
-  config,
-  lib,
-  pkgs,
-  ...
-}:
+{ config, lib, ... }:
 let
   cfg = config.desktop.noctalia;
   persist-state = name: ".local/state/noctalia/${name}";
@@ -16,11 +11,6 @@ lib.mkIf cfg.enable {
     };
 
     settings = import ./settings.nix;
-
-    # TODO: https://github.com/noctalia-dev/noctalia/pull/3980
-    package = pkgs.noctalia.overrideAttrs (old: {
-      patches = (old.patches or [ ]) ++ [ ./0001-fix-qt-kcolorscheme-contrast.patch ];
-    });
   };
 
   desktop.default-applications.locker = "noctalia msg session lock";

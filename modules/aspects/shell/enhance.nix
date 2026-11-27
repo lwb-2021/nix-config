@@ -1,15 +1,17 @@
 { ... }: {
-  # TODO: https://github.com/NixOS/nixpkgs/pull/538842
   flake-file.inputs = {
     flyline.url = "github:HalFrgrd/flyline";
   };
   flake.aspects.shell = {
-    nixos = { inputs, ... }: {
+    nixos = { pkgs, inputs, ... }: {
       imports = [
         inputs.flyline.nixosModules.default
       ];
 
-      programs.flyline.enable = true;
+      programs.flyline = {
+        enable = true;
+        package = pkgs.flyline;
+      };
     };
   };
 }
