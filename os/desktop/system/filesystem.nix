@@ -42,7 +42,7 @@
     ];
   };
 
-  environment.variables.NIX_REMOTE = "daemon";
+  environment.variables.NIX_REMOTE = lib.mkDefault "daemon";
 
   systemd.services.nix-daemon = {
     serviceConfig = {

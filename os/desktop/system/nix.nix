@@ -1,7 +1,7 @@
 { pkgs, ... }:
 {
   nix = {
-    package = pkgs.lixPackageSets.stable.lix;
+    package = pkgs.lixPackageSets.lix_2_96.lix;
     settings = {
       connect-timeout = 5;
       max-jobs = 8;
@@ -15,6 +15,10 @@
       experimental-features = [
         "nix-command"
         "flakes"
+
+        "rpc-sockets"
+        "pipe-operator"
+        "flake-self-attrs"
       ];
 
       auto-optimise-store = true;

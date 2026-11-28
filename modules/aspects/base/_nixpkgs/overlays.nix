@@ -25,7 +25,7 @@
   })
 
   (final: prev: {
-    inherit (prev.lixPackageSets.stable)
+    inherit (prev.lixPackageSets.lix_2_96)
       nixpkgs-review
       # nix-direnv # No need to add this and this also causes error
       nix-eval-jobs
