@@ -22,7 +22,6 @@ let
       inputs.sops-nix.homeManagerModules.sops
 
       inputs.nix-flatpak.homeManagerModules.nix-flatpak
-      inputs.noctalia.homeModules.default
 
       inputs.niri.homeModules.niri
 

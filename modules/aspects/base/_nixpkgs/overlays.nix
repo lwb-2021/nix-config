@@ -1,4 +1,7 @@
 { inputs, ... }: [
+  inputs.nix-vscode-extensions.overlays.default
+  inputs.noctalia.overlays.default
+
   (final: prev: {
     nur = import inputs.nur {
       nurpkgs = prev;
@@ -11,6 +14,7 @@
       };
     };
   })
+
   (final: prev: {
     thunar-archive-plugin = prev.thunar-archive-plugin.overrideAttrs (_: {
       postInstall = ''
@@ -31,15 +35,11 @@
   })
 
   (final: prev: {
-  })
-  (final: prev: {
     niri = prev.niri.overrideAttrs (old: {
-      # TODO: https://github.com/niri-wm/niri/pull/179
+      # TODO: Niri new release
       patches = (old.patches or [ ]) ++ [
         ./niri-shm-fallback.patch
       ];
-
-      # TODO: https://github.com/niri-wm/niri/issues/254
       postPatch = (old.postPatch or "") + ''
         substituteInPlace resources/niri-session \
           --replace-fail 'systemctl --user import-environment' \
@@ -48,5 +48,4 @@
     });
   })
 
-  inputs.nix-vscode-extensions.overlays.default
 ]

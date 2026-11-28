@@ -9,7 +9,6 @@ lib.mkIf cfg.enable {
     systemd = {
       enable = true;
     };
-
     settings = import ./settings.nix;
   };
 
