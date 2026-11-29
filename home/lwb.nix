@@ -18,7 +18,7 @@ in
       utils.mail.configureClients "QQ" {
         address = "lwb-2021@qq.com";
         realName = "lwb";
-        passwordCommand = "${lib.getExe pkgs.pass} Mail/QQ/imap";
+        passwordCommand = "${lib.getExe pkgs.pass} mail/qq/imap";
         primary = true;
       }
       // utils.mail.preset.qq

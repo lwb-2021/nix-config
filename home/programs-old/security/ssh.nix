@@ -51,7 +51,7 @@
       }
 
       ask_save() {
-          local desc="Saved passwords will be stored in pass (SSH/Passwords/...)."
+          local desc="Saved passwords will be stored in pass (ssh/passwords/...)."
           if [ -x "$PINENTRY" ] && \
              { [ -n "$DISPLAY" ] || [ -n "$WAYLAND_DISPLAY" ]; }; then
               local result
@@ -89,7 +89,7 @@
           # Key passphrase prompt
           # Format: "Enter passphrase for key '/path/to/key': "
           key=$(basename "$prompt" | tr -d "'" | tr -d ":" | tr -d " ")
-          store_path="SSH/Passphrases/$key"
+          store_path="ssh/passphrases/$key"
           pass=$(pass show "$store_path" 2>/dev/null)
           if [[ -z "$pass" ]]; then
               pass=$(get_pass "$prompt") || exit 1
@@ -101,7 +101,7 @@
           # Format: "user@host's password: " (from sshconnect2.c)
           host=$(echo "$prompt" | sed -n "s/^\(.*\)'s password.*$/\1/p")
           if [[ -n "$host" ]]; then
-              store_path="SSH/Passwords/$host"
+              store_path="ssh/passwords/$host"
               pass=$(pass show "$store_path" 2>/dev/null)
           fi
           if [[ -z "$pass" ]]; then
