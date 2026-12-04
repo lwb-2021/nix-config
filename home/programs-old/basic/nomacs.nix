@@ -3,7 +3,7 @@
   ...
 }:
 {
-  home.packages = with pkgs.noCuda; [
+  home.packages = with pkgs; [
     nomacs
   ];
   xdg.mimeApps.defaultApplications = {

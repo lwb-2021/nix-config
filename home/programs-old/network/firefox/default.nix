@@ -15,7 +15,6 @@
   programs.firefox = {
     enable = true;
     configPath = lib.removePrefix "${config.home.homeDirectory}/" "${config.xdg.configHome}/mozilla/firefox";
-    package = pkgs.noCuda.firefox;
     languagePacks = [
       "zh-CN"
       "en-US"

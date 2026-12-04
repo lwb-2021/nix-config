@@ -47,7 +47,8 @@
     ] || (pkgs._cuda.lib.allowUnfreeCudaPredicate pkg));
   permittedInsecurePackages = [
   ];
-  cudaSupport = true;
+  # Opt-in: use `pkgs.pkgsCuda.<pkg>` for the rare package that needs CUDA.
+  cudaSupport = false;
   packageOverrides = pkgs: {
     intel-vaapi-driver = pkgs.intel-vaapi-driver.override { enableHybridCodec = true; };
   };

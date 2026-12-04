@@ -1,7 +1,7 @@
 { pkgs, ... }:
 {
   # TODO
-  home.packages = with pkgs.noCuda; [
+  home.packages = with pkgs; [
     # zotero
   ];
 

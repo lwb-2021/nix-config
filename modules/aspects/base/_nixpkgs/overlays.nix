@@ -7,12 +7,6 @@
       nurpkgs = prev;
       pkgs = prev;
     };
-    noCuda = import inputs.nixpkgs {
-      localSystem = "x86_64-linux";
-      config = {
-        cudaSupport = false;
-      };
-    };
   })
 
   (final: prev: {

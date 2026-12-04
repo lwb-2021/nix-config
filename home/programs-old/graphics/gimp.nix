@@ -1,6 +1,6 @@
 { pkgs, ... }:
 {
-  home.packages = with pkgs.noCuda; [
+  home.packages = with pkgs; [
     gimp
   ];
 }
