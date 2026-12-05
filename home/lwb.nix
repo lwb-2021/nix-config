@@ -24,7 +24,6 @@ in
       // utils.mail.preset.qq
     );
   };
-  collections.agent.enable = true;
   collections.office.enable = true;
   desktop = {
     enable = true;
