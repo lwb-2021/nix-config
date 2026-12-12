@@ -1,7 +1,7 @@
 { pkgs, ... }:
 {
   home.packages = with pkgs; [
-    jetbrains.idea
+    intellij-idea
   ];
   data.local.directories = [
     ".local/share/JetBrains"

@@ -44,10 +44,7 @@
     };
     llm-agents = {
       url = "github:numtide/llm-agents.nix";
-      inputs = {
-        flake-parts.follows = "flake-parts";
-        treefmt-nix.inputs.nixpkgs.follows = "nixpkgs";
-      };
+      inputs.flake-parts.follows = "flake-parts";
     };
     niri = {
       url = "github:epireyn/niri-flake";

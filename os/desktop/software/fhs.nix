@@ -17,7 +17,7 @@
           curl
 
           zstd
-          libz
+          zlib
 
           # Wayland
           wayland
