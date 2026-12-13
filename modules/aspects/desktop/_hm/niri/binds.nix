@@ -14,7 +14,7 @@
 
         "${mod}+T".action.spawn-sh = "${default-apps.terminal}";
         "${mod}+R".action.spawn-sh = "${default-apps.launcher}";
-        "${mod}+E".action.spawn = "thunar";
+        "${mod}+E".action.spawn = "${default-apps.file-manager}";
         "Print".action.spawn-sh = "${default-apps.screenshot}";
 
         "${mod}+H".action.focus-column-left = [ ];

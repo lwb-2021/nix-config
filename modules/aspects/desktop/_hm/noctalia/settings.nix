@@ -24,6 +24,7 @@
         "starship"
         "qt"
         "kcolorscheme"
+        "luciole"
       ];
       enable_community_templates = true;
       community_ids = [

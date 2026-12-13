@@ -59,9 +59,6 @@
           ".config/xfce4"
         ]
       ];
-      files = [
-        ".config/gtk-3.0/bookmarks" # TODO
-      ];
     };
     sync = {
       folders = [

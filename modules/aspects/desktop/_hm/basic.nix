@@ -39,6 +39,9 @@
         locker = mkOption {
           type = types.str;
         };
+        file-manager = mkOption {
+          type = types.str;
+        };
       };
     };
   };
@@ -79,7 +82,7 @@
         mimeApps = {
           enable = true;
           defaultApplications = {
-            "inode/directory" = "thunar.desktop";
+            "inode/directory" = lib.mkDefault "thunar.desktop";
             "application/zip" = "xarchiver.desktop";
           };
         };
