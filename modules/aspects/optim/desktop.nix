@@ -25,7 +25,10 @@
       # Disable systemd-boot-random-seed, RDRAND can be used to setup crng
       systemd.services.systemd-boot-random-seed.enable = false;
 
-      imports = [ ./_universal.nix ];
+      imports = [
+        ./_universal.nix
+        ./snippets/_suspend-then-hibernate.nix
+      ];
     };
     hm = { };
   };
