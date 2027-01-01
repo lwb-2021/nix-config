@@ -2,6 +2,9 @@
   imports = [
     inputs.selector4nix.nixosModules.selector4nix
   ];
+
+  nix.settings.narinfo-cache-negative-ttl = 60;
+
   services.selector4nix = {
     enable = true;
     configureSubstituter = "overwrite";
