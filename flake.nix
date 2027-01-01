@@ -14,6 +14,13 @@
       url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
       inputs.home-manager.inputs.nixpkgs.follows = "nixpkgs";
     };
+    direnv-instant = {
+      url = "github:Mic92/direnv-instant";
+      inputs = {
+        flake-parts.follows = "flake-parts";
+        nixpkgs.follows = "nixpkgs";
+      };
+    };
     dotfiles = {
       url = "github:lwb-2021/dotfiles";
       inputs = {
