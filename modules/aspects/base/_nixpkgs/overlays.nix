@@ -29,17 +29,13 @@
   })
 
   (final: prev: {
-    niri = prev.niri.overrideAttrs (old: {
-      # TODO: Niri new release
-      patches = (old.patches or [ ]) ++ [
-        ./niri-shm-fallback.patch
-      ];
-      postPatch = (old.postPatch or "") + ''
-        substituteInPlace resources/niri-session \
-          --replace-fail 'systemctl --user import-environment' \
-          'systemctl --user import-environment DISPLAY WAYLAND_DISPLAY XDG_SESSION_TYPE XDG_CURRENT_DESKTOP NIRI_SOCKET DBUS_SESSION_BUS_ADDRESS PATH'
-      '';
-    });
+    # TODO: https://github.com/NixOS/nixpkgs/pull/607469
+    waypaper = prev.callPackage (import (
+      builtins.fetchurl {
+        url = "https://github.com/AshamedConsequence/nixpkgs/raw/18ac34dabaca783e041a4e3b43872967d48af1cd/pkgs/by-name/wa/waypaper/package.nix";
+        sha256 = "sha256:0jr6vlwb61ci0h6z6zd7hm355arzqpijcavnzrbx5ydrc6yv0myq";
+      }
+    )) { };
   })
 
 ]
