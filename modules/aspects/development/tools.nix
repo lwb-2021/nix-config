@@ -20,8 +20,6 @@
         commitlint-rs
         husky
 
-        git-ignore
-
         just
 
         lazygit

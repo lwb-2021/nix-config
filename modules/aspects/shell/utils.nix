@@ -3,8 +3,6 @@
     nixos = { };
     hm =
       {
-        config,
-        pkgs,
         inputs,
         ...
       }:
@@ -20,18 +18,6 @@
         programs.nix-index-database = {
           comma.enable = true;
         };
-
-        home.packages = with pkgs; [
-          (xonsh.override {
-            extraPackages = (
-              ps:
-              config.programs.python.extraPackages
-              ++ (with pkgs.nur.repos.xonsh-xontribs; [
-                xonsh-direnv
-              ])
-            );
-          })
-        ];
 
         data.persistence.files = [
           ".local/state/comma/choices"
